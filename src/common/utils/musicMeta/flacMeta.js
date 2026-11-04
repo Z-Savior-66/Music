@@ -3,6 +3,7 @@ const fsPromises = fs.promises
 const path = require('path')
 const getImgSize = require('image-size')
 const download = require('./downloader')
+const { replaceFile } = require('./replaceFile')
 
 const FlacProcessor = require('./flac-metadata/index')
 
@@ -48,11 +49,9 @@ const writeMeta = async(filePath, meta, picPath) => {
   flacProcessor.writeMeta(data)
 
   reader.pipe(flacProcessor).pipe(writer).on('finish', () => {
-    fs.unlink(filePath, err => {
-      if (err) return console.log(err.message)
-      fs.rename(tempPath, filePath, err => {
-        if (err) console.log(err.message)
-      })
+    // 失败时保留原文件并记录错误，调用方不 await 本函数，故在此消费 rejection
+    replaceFile(tempPath, filePath).catch(err => {
+      console.error(err)
     })
   })
 }

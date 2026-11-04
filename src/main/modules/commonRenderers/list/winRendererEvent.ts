@@ -37,7 +37,7 @@ export const registerRendererEvents = (sendEvent: <T = any>(name: string, params
     sendEvent<S.List.ListActionMusicOverwrite>(PLAYER_EVENT_NAME.list_music_overwrite, { listId, musicInfos })
   }
   const list_music_clear = async(ids: string[]) => {
-    sendEvent<S.List.ListActionMusicClear>(PLAYER_EVENT_NAME.list_data_overwire, ids)
+    sendEvent<S.List.ListActionMusicClear>(PLAYER_EVENT_NAME.list_music_clear, ids)
   }
   global.s.event_list.on('list_data_overwrite', list_data_overwrite)
   global.s.event_list.on('list_create', list_create)

@@ -34,10 +34,10 @@ module.exports = merge(baseConfig, {
         },
       ],
     }),
+    // 只替换 NODE_ENV。整体替换 process.env 会让 process.env.COMPUTERNAME
+    // 这类运行时读取被内联成 undefined，Windows 上取不到计算机名。
     new webpack.DefinePlugin({
-      'process.env': {
-        NODE_ENV: '"production"',
-      },
+      'process.env.NODE_ENV': '"production"',
     }),
   ],
   performance: {

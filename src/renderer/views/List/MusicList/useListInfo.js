@@ -16,8 +16,9 @@ export default ({ props, onLoadedList }) => {
   const list = ref([])
   watch(() => props.listId, id => {
     getListMusics(id).then(l => {
-      list.value = [...l]
+      // 先判过期：快速切换歌单时，旧请求不能覆盖新歌单的数据
       if (id != props.listId) return
+      list.value = [...l]
       onLoadedList()
     })
   }, {

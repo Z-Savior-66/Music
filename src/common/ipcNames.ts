@@ -141,7 +141,6 @@ const modules = {
 
     process_new_desktop_lyric_client: 'process_new_desktop_lyric_client',
 
-    player_action_set_buttons: 'player_action_set_buttons',
     // player_action_set_thumbnail_clip: 'player_action_set_thumbnail_clip',
     player_action_on_button_click: 'player_action_on_button_click',
 

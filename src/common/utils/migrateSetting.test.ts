@@ -25,3 +25,11 @@ describe('migrateSetting sync 端口迁移', () => {
     expect(result['sync.server.port']).toBe('25000')
   })
 })
+
+describe('migrateSetting 无效键', () => {
+  it('1.x 配置不写入不存在的 list.isShowAlbumName 键', () => {
+    // 该键既不在 defaultSetting 也不在 app_setting 类型里，写成扁平键只会被 mergeSetting 丢弃
+    const result: any = migrateSetting({ version: '1.0.0', list: { isShowAlbumName: true } })
+    expect(result['list.isShowAlbumName']).toBeUndefined()
+  })
+})

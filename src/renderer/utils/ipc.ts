@@ -500,10 +500,6 @@ export const onPlayerAction = (listener: S.IpcRendererEventListenerParams<{
 // export const setTaskbarThumbnailClip = async(clip: Electron.Rectangle) => {
 //   await rendererInvoke(WIN_MAIN_RENDERER_EVENT_NAME.taskbar_set_thumbnail_clip, clip)
 // }
-// 播放器状态更新 通知主进程
-export const setPlayerAction = (buttons: S.TaskBarButtonFlags) => {
-  rendererSend(WIN_MAIN_RENDERER_EVENT_NAME.player_action_set_buttons, buttons)
-}
 
 /**
  * On Theme Change

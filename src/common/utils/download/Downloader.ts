@@ -5,6 +5,7 @@ import { performance } from 'perf_hooks'
 import { STATUS } from './util'
 import type http from 'http'
 import { request, type Options as RequestOptions } from './request'
+import { isRedirectStatus, resolveRedirectUrl } from './redirect'
 
 export interface Options {
   forceResume: boolean
@@ -138,13 +139,16 @@ class Task extends EventEmitter {
             })
             return
           }
-          if ((response.statusCode == 301 || response.statusCode == 302) && response.headers.location && this.redirectNum < this.maxRedirectNum) {
+          if (isRedirectStatus(response.statusCode) && response.headers.location && this.redirectNum < this.maxRedirectNum) {
             console.log('current url:', url)
             console.log('redirect to:', response.headers.location)
             redirected = true
             this.redirectNum++
-            const location = response.headers.location
-            this.__httpFetch(location, options)
+            try {
+              this.__httpFetch(resolveRedirectUrl(response.headers.location, url), options)
+            } catch (error: any) {
+              this.__handleError(error)
+            }
             return
           }
           this.status = STATUS.failed

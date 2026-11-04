@@ -1,4 +1,4 @@
-import { app } from 'electron'
+import { app, dialog } from 'electron'
 import './utils/logInit'
 import '@common/error'
 import {
@@ -9,7 +9,7 @@ import {
   registerDeeplink,
   listenerAppEvent,
 } from './app'
-import { isLinux } from '@common/utils'
+import { isLinux, log } from '@common/utils'
 import { initAppSetting } from '@main/app'
 import registerModules from '@main/modules'
 
@@ -19,6 +19,10 @@ const init = () => {
   void initAppSetting().then(() => {
     registerModules()
     global.s.event_app.app_inited()
+  }).catch((err: Error) => {
+    log.error(err)
+    dialog.showErrorBox('启动失败', `应用初始化失败，程序将退出。\n\n${err?.message ?? String(err)}`)
+    app.exit(1)
   })
 }
 

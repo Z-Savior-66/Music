@@ -14,7 +14,7 @@ export default defineConfig({
     globals: false,
     environment: 'node',
     pool: 'forks',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'publish/**/*.test.ts'],
     coverage: {
       provider: 'v8',
       include: [

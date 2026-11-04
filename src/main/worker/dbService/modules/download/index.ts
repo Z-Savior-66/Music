@@ -6,6 +6,7 @@ import {
   deleteDownloadList,
   clearDownloadList,
 } from './dbHelper'
+import { buildTopInsertPositions } from './position'
 
 let list: S.Download.ListItem[]
 
@@ -72,9 +73,10 @@ export const downloadInfoSave = (downloadInfos: S.Download.ListItem[], addMusicL
   if (addMusicLocationType == 'top') {
     let newList = [...list]
     arrUnshift(newList, downloadInfos)
-    insertDownloadList(toDBDownloadInfo(downloadInfos), newList.slice(downloadInfos.length - 1).map((info, index) => {
-      return { id: info.id, position: index }
-    }))
+    insertDownloadList(
+      toDBDownloadInfo(downloadInfos),
+      buildTopInsertPositions(downloadInfos.length, newList.map(info => info.id)),
+    )
     list = newList
   } else {
     insertDownloadList(toDBDownloadInfo(downloadInfos, list.length), [])

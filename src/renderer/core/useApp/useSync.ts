@@ -3,6 +3,7 @@ import { onSyncAction, sendSyncAction } from '@renderer/utils/ipc'
 import { sync } from '@renderer/store'
 import { appSetting } from '@renderer/store/setting'
 import { SYNC_CODE } from '@common/constants_sync'
+import { buildEnableServerPayload } from './syncPayload'
 
 export default () => {
   const handleSyncList = (event: S.Sync.SyncMainWindowActions) => {
@@ -53,10 +54,7 @@ export default () => {
           if (appSetting['sync.server.port']) {
             void sendSyncAction({
               action: 'enable_server',
-              data: {
-                enable: appSetting['sync.enable'],
-                port: appSetting['sync.server.port'],
-              },
+              data: buildEnableServerPayload(appSetting),
             }).catch(err => {
               console.log(err)
             })

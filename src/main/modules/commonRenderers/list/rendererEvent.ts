@@ -42,8 +42,8 @@ export default () => {
   mainHandle<S.List.ListActionMusicOverwrite>(PLAYER_EVENT_NAME.list_music_overwrite, async({ params: { listId, musicInfos } }) => {
     await global.s.event_list.list_music_overwrite(listId, musicInfos, false)
   })
-  mainHandle<S.List.ListActionMusicClear>(PLAYER_EVENT_NAME.list_music_clear, async({ params: listId }) => {
-    await global.s.event_list.list_music_clear(listId, false)
+  mainHandle<S.List.ListActionMusicClear>(PLAYER_EVENT_NAME.list_music_clear, async({ params: ids }) => {
+    await global.s.event_list.list_music_clear(ids, false)
   })
   mainHandle<S.List.ListActionCheckMusicExistList, boolean>(PLAYER_EVENT_NAME.list_music_check_exist, async({ params: { listId, musicInfoId } }) => {
     return global.s.worker.dbService.checkListExistMusic(listId, musicInfoId)

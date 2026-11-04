@@ -13,6 +13,10 @@ export const addSongListDetail = async(id: string, name: string, source: S.Onlin
   // console.log(this.listDetail.info)
   // if (!this.listDetail.info.name) return
   const listId = getListId(id)
+  // board.id 形如 `wy__19723756`，getListId 再前置 `board__`，写入的 sourceListId 是
+  // `board__wy__19723756`。带 `board__` 前缀的值只由本文件写入，与歌单的裸 id 空间
+  // 天然隔开，因此这里用 getListId 的产出查询即可；不要改传 board.id，那与库存值永不相等。
+  // （歌单路径存的是裸 id，所以「库存已含来源」并不是全局不变量，不能据此省略前缀。）
   const targetList = userLists.find(l => l.sourceListId == listId)
   if (targetList) {
     const confirm = await dialog.confirm({

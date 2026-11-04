@@ -1,6 +1,7 @@
 import { tempListMeta, userLists } from '@renderer/store/list/state'
 import { dialog } from '@renderer/plugins/Dialog'
 import syncSourceList from '@renderer/store/list/syncSourceList'
+import { findCollectedList } from '@renderer/store/list/sourceList'
 import { getListDetail, getListDetailAll } from '@renderer/store/songList/action'
 import { createUserList, setTempList } from '@renderer/store/list/action'
 import { playList } from '@renderer/core/player/action'
@@ -13,7 +14,7 @@ export const addSongListDetail = async(id: string, source: S.OnlineSource, name?
   // console.log(this.listDetail.info)
   // if (!this.listDetail.info.name) return
   const listId = getListId(id, source)
-  const targetList = userLists.find(l => l.sourceListId == listId)
+  const targetList = findCollectedList(userLists, source, id)
   if (targetList) {
     const confirm = await dialog.confirm({
       message: window.i18n.t('duplicate_list_tip', { name: targetList.name }),

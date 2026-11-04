@@ -99,7 +99,10 @@ export const initSingleInstanceHandle = () => {
         showMainWindow()
       }
     } else {
-      app.quit()
+      // 主窗口尚未创建说明应用仍在初始化，此时退出会杀掉正在启动的进程；
+      // 只保留第二个实例带来的深链接，交给后续初始化流程消费。
+      const envParams = parseEnvParams(argv)
+      if (envParams.deeplink) global.envParams.deeplink = envParams.deeplink
     }
   })
 }

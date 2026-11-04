@@ -49,6 +49,9 @@ const options = {
       provider: 'github',
       owner: 'Z-Savior-66',
       repo: 'Music',
+      // electron-publish 缺省按 draft 上传，发布的产物在 Releases 页面不可见，
+      // 自动更新也拿不到；必须显式声明为正式发布
+      releaseType: 'release',
     },
   ],
 }

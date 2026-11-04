@@ -204,7 +204,8 @@ export default {
       saveListPrevSelectId(listId)
     })
 
-    watch(() => userLists, (lists) => {
+    // 直接以响应式数组作为监听源，Vue 才会深层追踪 splice 等原地修改；用 getter 返回同一引用则永不触发
+    watch(userLists, (lists) => {
       if (lists.some(l => l.id == props.listId)) return
       void router.replace({
         path: '/list',
