@@ -123,6 +123,19 @@ Music/
       └─ images/             # 图片资源
 ```
 
+## CI/CD
+
+GitHub Actions 工作流位于 `.github/workflows/`：
+
+- `ci.yml`：推送到 `main` 或提交 Pull Request 时，执行 ESLint 检查、单元测试与生产构建。
+- `release.yml`：推送 `v*` 标签时，在 Windows 环境执行检查与构建，并打包发布 Windows 绿色版（7z）和安装包（x64、arm64）到 GitHub Releases，同时上传 `latest.yml` 等自动更新文件，并将 `publish/changeLog.md` 写入发布说明。
+
+发布新版本步骤：
+
+1. 按现有流程更新版本号与 `publish/changeLog.md` 并提交。
+2. 创建并推送与 `package.json` 版本一致的标签，例如 `git tag v2.12.3 && git push origin v2.12.3`。
+3. 等待 Release 工作流完成，确认 GitHub Releases 中的安装包、绿色版和 `latest.yml` 完整可用。
+
 ## 许可证
 
 本项目以 Apache License 2.0 授权发行，完整条款见仓库中的 `LICENSE` 文件。

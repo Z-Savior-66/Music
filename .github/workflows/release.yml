@@ -1,0 +1,83 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: 构建并发布 Windows 安装包
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      IS_CI: 'true'
+      # 允许重跑工作流时覆盖已发布超过 2 小时的 Release 附件
+      EP_GH_IGNORE_TIME: 'true'
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v6
+
+      - name: 配置 Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 缓存 Electron 构建资源
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/AppData/Local/electron/Cache
+            ~/AppData/Local/electron-builder/Cache
+          key: ${{ runner.os }}-electron-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-electron-
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 校验标签与版本号一致
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "${GITHUB_REF_NAME}" != "v${VERSION}" ]; then
+            echo "标签 ${GITHUB_REF_NAME} 与 package.json 版本 v${VERSION} 不一致" >&2
+            exit 1
+          fi
+
+      - name: ESLint 检查
+        run: npm run lint
+
+      - name: 单元测试
+        run: npx vitest run
+
+      - name: 构建生产产物
+        run: npm run build
+
+      # 依次构建并上传绿色版、安装包；NSIS 安装包必须最后构建 x64，
+      # 这样最终上传的 latest.yml 指向 x64 安装包，自动更新才能正确匹配
+      - name: 打包并发布到 GitHub Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node build/build-pack.js target=win arch=x64 type=green publish=always
+          node build/build-pack.js target=win arch=arm64 type=green publish=always
+          node build/build-pack.js target=win arch=arm64 type=setup publish=always
+          node build/build-pack.js target=win arch=x64 type=setup publish=always
+
+      - name: 写入发布说明
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          gh release edit "v${VERSION}" --title "v${VERSION}" --notes-file publish/changeLog.md
