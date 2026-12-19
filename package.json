@@ -1,6 +1,6 @@
 {
   "name": "savior-music",
-  "version": "2.12.3",
+  "version": "2.12.4",
   "description": "Lx Music 桌面音乐应用",
   "main": "./dist/main.js",
   "scripts": {
