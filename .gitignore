@@ -23,7 +23,7 @@ coverage/
 
 # 打包与发布产物
 *.tgz
-build/
+release/
 dist/
 publish/assets/
 

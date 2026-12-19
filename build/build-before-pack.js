@@ -43,7 +43,7 @@ const replaceSqliteLib = async(electronNodeAbi, arch) => {
 const replaceQrcDecodeLib = async(electronNodeAbi, platform, arch) => {
   console.log('replace qrc_decode lib...', platform, electronNodeAbi, qrc_decode_fileNameMap[platform][arch])
   const filePath = path.join(__dirname, `./lib/qrc_decode_electron-v${electronNodeAbi}-${qrc_decode_fileNameMap[platform][arch]}.node`)
-  const targetPath = path.join(__dirname, '../build/Release/qrc_decode.node')
+  const targetPath = path.join(__dirname, '../release/Release/qrc_decode.node')
   const targetDir = path.dirname(targetPath)
   if (fs.existsSync(targetDir)) await fsPromises.unlink(targetPath).catch(_ => _)
   else await fsPromises.mkdir(targetDir, { recursive: true })

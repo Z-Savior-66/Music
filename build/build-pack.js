@@ -21,7 +21,7 @@ const options = {
   },
   directories: {
     buildResources: './resources',
-    output: './build',
+    output: './release',
   },
   files: [
     '!node_modules/**/*',
@@ -35,7 +35,7 @@ const options = {
     'node_modules/node-gyp-build',
     'node_modules/bufferutil',
     'node_modules/utf-8-validate',
-    'build/Release/qrc_decode.node',
+    'release/Release/qrc_decode.node',
     'dist/**/*',
   ],
   asar: {

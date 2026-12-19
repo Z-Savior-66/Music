@@ -3,7 +3,7 @@ const { jp } = require('./index')
 const chalk = require('chalk')
 
 module.exports = () => new Promise((resolve, reject) => {
-  const pack = spawn('node', [jp('../../build-config/pack.js')])
+  const pack = spawn('node', [jp('../../build/pack.js')])
 
   // pack.stdout.on('data', (data) => {
   //   console.log(chalk.blue(data))

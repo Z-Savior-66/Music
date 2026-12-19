@@ -6,10 +6,10 @@
  * .env / .env.local 文件也会被自动读取。
  *
  * 用法：
- *   node build-config/withProxy.js pack      # 等价于 npm run pack
- *   node build-config/withProxy.js install   # 等价于 npm install
+ *   node build/withProxy.js pack      # 等价于 npm run pack
+ *   node build/withProxy.js install   # 等价于 npm install
  *
- * 显式关闭：DP_NO_PROXY=1 node build-config/withProxy.js pack
+ * 显式关闭：DP_NO_PROXY=1 node build/withProxy.js pack
  */
 const fs = require('fs')
 const path = require('path')

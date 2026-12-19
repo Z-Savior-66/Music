@@ -65,10 +65,7 @@ npm run dp   # 代理下执行打包
 
 ```text
 Music/
-├─ build/                    # 打包输出目录与自动更新发布文件
-│  ├─ Release/               # 原生模块与构建中间产物
-│  └─ win-unpacked/          # Windows 解包后的运行目录
-├─ build-config/             # Electron 与 Webpack 构建配置
+├─ build/                    # Electron 与 Webpack 构建配置
 │  ├─ lib/                   # 预置原生库与平台二进制
 │  ├─ main/                  # 主进程构建配置
 │  ├─ renderer/              # 主渲染进程构建配置
@@ -85,6 +82,9 @@ Music/
 ├─ licenses/                 # 许可证资源
 ├─ publish/                  # 发布脚本与版本描述文件
 │  └─ utils/                 # 发布流程辅助脚本
+├─ release/                  # 打包输出目录与自动更新发布文件
+│  ├─ Release/               # 原生模块与构建中间产物
+│  └─ win-unpacked/          # Windows 解包后的运行目录
 ├─ resources/                # 打包资源目录
 │  └─ icons/                 # 应用图标资源
 └─ src/                      # 项目源码

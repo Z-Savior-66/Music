@@ -22,7 +22,7 @@ module.exports = {
     'electron-font-manager': 'electron-font-manager',
     bufferutil: 'bufferutil',
     'utf-8-validate': 'utf-8-validate',
-    'qrc_decode.node': isDev ? path.join(__dirname, '../../build/Release/qrc_decode.node') : path.join('../build/Release/qrc_decode.node'),
+    'qrc_decode.node': isDev ? path.join(__dirname, '../../release/Release/qrc_decode.node') : path.join('../release/Release/qrc_decode.node'),
   },
   resolve: {
     alias: {

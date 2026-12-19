@@ -2,7 +2,7 @@ const fs = require('fs')
 const chalk = require('chalk')
 const { jp, copyFile } = require('./index')
 
-const buildDir = '../../build'
+const releaseDir = '../../release'
 
 
 const getBuildFileName = () => {
@@ -12,7 +12,7 @@ const getBuildFileName = () => {
     /\.exe$/,
     /\.blockmap$/,
   ]
-  const files = fs.readdirSync(jp(buildDir), 'utf8')
+  const files = fs.readdirSync(jp(releaseDir), 'utf8')
   files.forEach(name => {
     pathRegExp.forEach(regexp => {
       if (regexp.test(name)) names.push(name)
@@ -22,7 +22,7 @@ const getBuildFileName = () => {
 }
 
 const copy = names => {
-  const tasks = names.map(name => copyFile(jp(buildDir, name), jp('../assets', name)))
+  const tasks = names.map(name => copyFile(jp(releaseDir, name), jp('../assets', name)))
   return Promise.all(tasks)
 }
 

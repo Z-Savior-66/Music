@@ -18,7 +18,7 @@ const { Worker, isMainThread, parentPort } = require('worker_threads')
 
 function build() {
   console.time('build')
-  del.sync(['dist/**', 'build/**'])
+  del.sync(['dist/**', 'release/**'])
 
   const spinners = new Spinnies({ color: 'blue' })
   spinners.add('main', { text: 'main building' })
