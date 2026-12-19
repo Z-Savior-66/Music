@@ -36,3 +36,4 @@ publish/utils/cosConfig.js
 # 系统与编辑器临时文件
 .DS_Store
 Thumbs.db
+.vscode/
