@@ -65,44 +65,8 @@ body {
   animation: none !important;
 }
 
-.transparent {
-  background: transparent;
-  padding: @shadow-app;
-  #body {
-    border-radius: @radius-border;
-  }
-  #root {
-    box-shadow: 0 0 @shadow-app rgba(0, 0, 0, 0.5);
-    border-radius: @radius-border;
-  }
-}
-.disableTransparent {
-  background-color: var(--color-content-background);
-
-  #body {
-    border: 1Px solid var(--color-primary-light-500);
-  }
-
-  #right {
-    margin: @spacing-sm @spacing-sm @spacing-sm 0;
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    border-top: 1px solid var(--color-primary-alpha-900);
-    border-right: 1px solid var(--color-primary-alpha-900);
-    border-bottom: 1px solid var(--color-primary-alpha-900);
-  }
-}
 .fullscreen {
   background-color: var(--color-content-background);
-
-  #right {
-    margin: @spacing-sm @spacing-sm @spacing-sm 0;
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-    border-top: 1px solid var(--color-primary-alpha-900);
-    border-right: 1px solid var(--color-primary-alpha-900);
-    border-bottom: 1px solid var(--color-primary-alpha-900);
-  }
 }
 
 #container {
@@ -127,12 +91,9 @@ body {
   flex-flow: column nowrap;
   transition: background-color @transition-normal;
   background-color: var(--color-main-background);
-  margin: @spacing-sm @spacing-sm @spacing-sm 0;
-  border: 1px solid var(--color-primary-alpha-900);
-  border-left-color: var(--color-primary-light-700-alpha-300);
-  border-radius: @radius-panel;
+  // 仅保留与侧边栏之间的分隔线，上右下贴边不再留边框
+  border-left: 1px solid var(--color-primary-light-700-alpha-300);
   overflow: hidden;
-  box-shadow: @shadow-panel;
   min-width: 0;
 }
 #toolbar {

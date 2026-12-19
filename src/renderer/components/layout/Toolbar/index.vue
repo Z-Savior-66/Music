@@ -44,6 +44,7 @@ import SearchInput from './SearchInput.vue'
   }
   &.controlBtnRight {
     justify-content: space-between;
+    padding-right: 0;
   }
 }
 

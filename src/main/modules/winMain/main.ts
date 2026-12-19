@@ -78,14 +78,16 @@ export const createWindow = () => {
     useContentSize: true,
     width: windowSizeInfo.width,
     frame: false,
-    transparent: !global.envParams.cmdParams.dt,
-    hasShadow: global.envParams.cmdParams.dt,
+    // 使用系统原生窗口样式（Windows 11 下由系统绘制圆角与阴影）
+    transparent: false,
+    hasShadow: true,
     // enableRemoteModule: false,
     // icon: join(global.__static, isWin ? 'icons/256x256.ico' : 'icons/512x512.png'),
     resizable: false,
     maximizable: false,
     fullscreenable: true,
-    roundedCorners: global.envParams.cmdParams.dt,
+    roundedCorners: true,
+    backgroundColor: theme.colors['--color-primary-light-1000'],
     show: false,
     webPreferences: {
       session: ses,
@@ -99,7 +101,6 @@ export const createWindow = () => {
       spellcheck: false, // 禁用拼写检查器
     },
   }
-  if (global.envParams.cmdParams.dt) options.backgroundColor = theme.colors['--color-primary-light-1000']
   if (global.s.appSetting['common.startInFullscreen']) {
     options.fullscreen = true
     if (isLinux) options.resizable = true
@@ -107,7 +108,7 @@ export const createWindow = () => {
   browserWindow = new BrowserWindow(options)
 
   const winURL = process.env.NODE_ENV !== 'production' ? 'http://localhost:9080' : `file://${path.join(encodePath(__dirname), 'index.html')}`
-  void browserWindow.loadURL(winURL + `?os=${getPlatform()}&dt=${global.envParams.cmdParams.dt}&dark=${shouldUseDarkColors}&theme=${encodeURIComponent(JSON.stringify(theme))}`)
+  void browserWindow.loadURL(winURL + `?os=${getPlatform()}&dark=${shouldUseDarkColors}&theme=${encodeURIComponent(JSON.stringify(theme))}`)
 
   winEvent()
 

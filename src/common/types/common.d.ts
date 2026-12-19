@@ -13,11 +13,6 @@ declare namespace S {
     dha?: boolean
 
     /**
-     * 以非透明模式启动
-     */
-    dt?: boolean
-
-    /**
      * 禁用硬件媒体密钥处理
      */
     dhmkh?: boolean

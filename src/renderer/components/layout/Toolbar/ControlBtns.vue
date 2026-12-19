@@ -62,7 +62,6 @@ onBeforeUnmount(() => {
   -webkit-app-region: no-drag;
   height: 34px;
   overflow: hidden;
-  border-bottom-left-radius: @radius-control;
 
   .btn {
     display: flex;
@@ -87,10 +86,6 @@ onBeforeUnmount(() => {
         background-color: var(--color-btn-close);
         color: var(--color-button-font);
       }
-    }
-
-    &.close {
-      border-bottom-right-radius: @radius-control;
     }
   }
 }

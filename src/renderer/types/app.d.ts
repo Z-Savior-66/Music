@@ -34,7 +34,6 @@ interface S {
 declare global {
   interface Window {
     ELECTRON_DISABLE_SECURITY_WARNINGS?: string
-    dt: boolean
     shouldUseDarkColors: boolean
     s: S
     app_event: AppEventTypes

@@ -23,7 +23,7 @@ window.s = {
   restorePlayInfo: null,
   worker: createWorkers() as any,
   isProd: process.env.NODE_ENV == 'production',
-  rootOffset: window.dt ? 0 : 8,
+  rootOffset: 0,
   apiInitPromise: [Promise.resolve(false), true, () => {}],
 } as any
 

@@ -15,7 +15,6 @@ import { setProxyByHost } from '@common/utils/request'
 
 export const initGlobalData = () => {
   const envParams = parseEnvParams()
-  // envParams.cmdParams.dt = !!envParams.cmdParams.dt
 
   global.envParams = {
     cmdParams: envParams.cmdParams,
@@ -325,7 +324,6 @@ export const initAppSetting = async() => {
     global.s.appSetting = (await initSetting()).setting
     if (!dbFileExists) await migrateDBData().catch(err => { log.error(err) })
     initTheme()
-    if (envParams.cmdParams.dt == null) envParams.cmdParams.dt = !global.s.appSetting['common.transparentWindow']
   }
   // global.s.theme = getTheme()
 

@@ -4,7 +4,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 ;(globalThis as any).window = (globalThis as any).window || {} as any
 ;(globalThis as any).window.sData = {} as any
 ;(globalThis as any).window.s = { rootOffset: 0 } as any
-;(globalThis as any).window.dt = false
 ;(globalThis as any).window.requestIdleCallback = vi.fn()
 ;(globalThis as any).window.addEventListener = vi.fn()
 

@@ -337,7 +337,7 @@ export default {
 }
 
 .playIcon {
-  transform: translate(1px, 0.8px) scale(1.06);
+  transform: translate(1px, -0.2px) scale(1.06);
   transform-origin: center;
 }
 

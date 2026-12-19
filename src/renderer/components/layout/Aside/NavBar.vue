@@ -135,8 +135,8 @@ export default {
 .link {
   position: absolute;
   left: @spacing-sm;
+  right: @spacing-sm;
   top: 0;
-  width: calc(100% - @spacing-md);
   height: 100%;
   // left: 15%;
   // top: 15%;
